@@ -825,6 +825,7 @@ if(mel[bar][b]) box(mel[bar][b], t, 0.30);
 var STEP = { m1: 0.62, m2: 0.21, m3: 0.34, f1: 0.32, f2: 0.30, f3: 0.46 };
 function sched(){
 if(!track) return;
+if(nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
 while(nextT < ctx.currentTime + 0.45){
 TRACKS[track](step, nextT);
 step++; nextT += STEP[track];
@@ -883,15 +884,18 @@ var bar = document.querySelector("#game .topbar");
 if(bar){ bar.appendChild(mBtn); bar.appendChild(sBtn); }
 syncBtns();
 var _start = startGame;
-startGame = function(id){ _start(id); play(id); };
+startGame = function(id){ ensure(); play(id); _start(id); };
 var _lib = openLibrary;
 openLibrary = function(g){ stop(); _lib(g); };
 document.addEventListener("pointerdown", function(e){
+ensure();
+if(ctx && ctx.state==="suspended") ctx.resume();
 if(!inGame()) return;
 if(e.target && e.target.closest && e.target.closest("#btnMusic,#btnSfx")) return;
-if(musicOn && !track) play(currentGame.id);
+if(musicOn && currentGame){ if(!track || (ctx && ctx.state!=="running")){ track=null; play(currentGame.id); } }
 pop();
 }, true);
+document.addEventListener("touchend", function(){ ensure(); if(ctx && ctx.state==="suspended") ctx.resume(); }, true);
 document.addEventListener("visibilitychange", function(){
 if(!ctx) return;
 if(document.hidden) ctx.suspend();
