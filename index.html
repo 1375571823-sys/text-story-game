@@ -3782,7 +3782,7 @@ function openLibrary(gender){
     card.className = "game-card";
     card.setAttribute("aria-label", "查看《" + g.title + "》详情");
     card.innerHTML =
-      "<span class='cover'><img loading="lazy" decoding="async" src='" + g.cover + "' alt='" + g.coverAlt + "'></span>" +
+      "<span class='cover'><img loading='lazy' decoding='async' src='" + g.cover + "' alt='" + g.coverAlt + "'></span>" +
       "<span class='game-title'>" + g.title + "</span>";
     card.onclick = function(){ openDetail(id); };
     grid.appendChild(card);
@@ -3797,7 +3797,7 @@ function openDetail(id){
   var dots = {desire:"var(--desire)",shame:"var(--shame)",trust:"var(--trust)",fall:"var(--fall)"};
   var h = "<button class='detail-close' id='detailClose' aria-label='关闭详情'>\u00d7</button>" +
     "<div class='detail-scroll'>" +
-    "<div class='detail-cover'><img loading="lazy" decoding="async" src='" + g.cover + "' alt='" + g.coverAlt + "'>" +
+    "<div class='detail-cover'><img loading='lazy' decoding='async' src='" + g.cover + "' alt='" + g.coverAlt + "'>" +
     "<span class='shade'></span><div class='dc-body'>" +
     "<span class='badge'>18+ \u00b7 " + (g.gender === "male" ? "男性向" : "女性向") + " \u00b7 " + g.meta + "</span>" +
     "<h1>" + g.title + "</h1></div></div>" +
